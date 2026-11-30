@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIRTH LAB</title>
+<!doctype html><html lang="ar" translate="no" class="notranslate"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>BIRTH LAB</title><meta name="google" content="notranslate">
 <style>
 *{box-sizing:border-box}html,body{height:100%;margin:0}
 body{display:flex;align-items:center;justify-content:center;background:radial-gradient(circle at 20% 15%,#fff 0,#edf1f2 45%,#dfe6e8 100%);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#3b0f1a}
@@ -34,6 +34,7 @@ function go(){got=[0,0,0];document.getElementById("r").style.display="none";
 document.getElementById("msg").textContent="جاري التحميل... ممكن ياخد لحظات على النت الضعيف";
 Promise.all(parts.map(function(u,i){return retry(function(){got[i]=0;return one(i,u)},2)})).then(function(a){
 var s=a.map(function(x){return x.slice(0,-1)}).join("");
+s=s.replace(/<html(\s[^>]*)?>/i,function(m,at){return "<html"+(at||"")+' lang="ar" translate="no" class="notranslate">'}).replace(/<head>/i,'<head><meta name="google" content="notranslate">');
 showLast();document.getElementById("pct").textContent="100%";document.getElementById("b").style.width="100%";
 setTimeout(function(){document.open();document.write(s);document.close()},150)
 }).catch(function(){document.getElementById("msg").textContent="النت وقف التحميل. جرب تاني";document.getElementById("r").style.display="block"})}
